@@ -1,0 +1,65 @@
+/* Aufbau des Editors. Farben, Schrift und Bausteine kommen aus designsystem.css. */
+
+.app {
+  max-width: 1560px; margin: 0 auto; padding: 0 clamp(20px, 3.6vw, 56px) 56px;
+  display: grid; grid-template-columns: auto 1fr auto auto auto; align-items: center; column-gap: 10px;
+}
+.masthead { padding: 24px 0 22px; }
+.masthead .logo { width: 300px; margin-left: -4px; }
+.export { display: contents; }
+.save-note { grid-area: 1 / 2; margin: 0 10px 0 24px; text-align: right; font-size: var(--size-s); color: var(--silver); }
+.save-note.warn { color: var(--warn); }
+#resetAll { grid-area: 1 / 3; }
+#savePng { grid-area: 1 / 4; }
+#savePdf { grid-area: 1 / 5; }
+.stage, .controls { grid-column: 1 / -1; min-width: 0; }
+
+/* Vorschau: das Etikett in Originalpixeln, verkleinert auf die verfügbare Breite */
+.viewport { position: relative; }
+.viewport .label { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+.viewport .slot { cursor: text; outline: 0 solid transparent; outline-offset: 10px; border-radius: 2px; }
+.viewport .slot:hover { outline: calc(1.5px / var(--zoom)) dashed rgb(9 20 19 / .55); }
+.viewport .slot:focus { outline: calc(2px / var(--zoom)) solid #091413; }
+.viewport .slot:empty::before { content: attr(data-placeholder); opacity: .35; }
+.fit-note { margin: 12px 0 0; min-height: 1.45em; font-size: var(--size-s); color: var(--silver); }
+.fit-note.warn { color: var(--warn); }
+
+/* Vier Felder in einer Zeile. Beschriftung, Eingabe und Hinweis liegen je auf gemeinsamer Höhe. */
+.controls { margin-top: 26px; }
+.texts { display: grid; grid-template-columns: 1fr 1fr 1.3fr 1fr; grid-template-rows: auto auto auto; column-gap: 32px; }
+.texts .field { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 8px; }
+
+.advanced { margin-top: 30px; }
+.advanced-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 36px 72px; padding-top: 22px; }
+.advanced fieldset { display: grid; gap: 14px; align-content: start; }
+.advanced legend { margin-bottom: 18px; font: 400 var(--size-l)/1 var(--display); }
+.advanced .field { display: grid; grid-template-columns: 128px 1fr; align-items: center; gap: 16px; }
+.advanced .field.size { grid-template-columns: 128px 1fr auto; }
+
+/* Tablet und Handy: Speichern bleibt unten immer erreichbar */
+@media (max-width: 1240px) {
+  .app { display: flex; flex-direction: column; align-items: stretch; padding-bottom: 130px; }
+  .masthead { padding: 20px 0 18px; }
+  .masthead .logo { width: 220px; margin: 0 auto; }
+  .export {
+    position: fixed; inset: auto 0 0; z-index: 5;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    padding: 12px clamp(20px, 3.6vw, 56px) calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--ash); background: var(--night);
+  }
+  .save-note { grid-area: 1 / 1 / auto / -1; margin: 0; text-align: center; overflow-wrap: anywhere; }
+  .save-note:empty { display: none; }
+  #savePng, #savePdf { grid-area: auto; }
+  #resetAll { order: 1; align-self: center; margin-top: 28px; }
+  .fit-note { margin-top: 8px; font-size: 15px; }
+  .texts { grid-template-columns: 1fr 1fr; grid-template-rows: none; gap: 22px 28px; }
+  .texts .field { grid-row: auto; grid-template-rows: none; align-content: start; }
+}
+@media (max-width: 600px) {
+  .texts { grid-template-columns: 1fr; }
+  .btn { padding: 0 10px; }
+  .advanced .field, .advanced .field.size { column-gap: 12px; }
+  .advanced .field { grid-template-columns: 1fr; row-gap: 4px; }
+  .advanced .field.size { grid-template-columns: 1fr auto; }
+  .advanced .field.size label { grid-column: 1 / -1; }
+}

@@ -1,0 +1,41 @@
+/* Ladescreen. Das W entsteht Strich für Strich, die Schwünge laufen von innen nach außen,
+   WITTMANN steigt auf, Schlossweingut erscheint von der Mitte her.
+   Die .pen-Linien liegen als Masken über den fertigen Formen und legen sie frei. */
+
+html.loading { overflow: hidden; }
+.splash {
+  /* 100vw statt inset: 0, damit die Mitte beim Erscheinen der Scrollleiste nicht springt */
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 10;
+  display: grid; place-items: center;
+  background: #000;
+}
+.splash .logo { width: min(760px, 84vw); height: auto; }
+
+.pen {
+  fill: none; stroke: #fff;
+  stroke-dasharray: 1 1.02; stroke-dashoffset: 1.01;
+  animation: pen-draw .34s cubic-bezier(.5, 0, .3, 1) forwards;
+}
+.pen-w1 { animation-delay: .15s; }
+.pen-w2 { animation-delay: .42s; }
+.pen-w3 { animation-delay: .69s; }
+.pen-w4 { animation-delay: .96s; }
+.pen-swash { animation-duration: 1.5s; animation-delay: .95s; animation-timing-function: cubic-bezier(.45, .05, .2, 1); }
+@keyframes pen-draw { to { stroke-dashoffset: 0; } }
+
+.splash .logo-name path {
+  opacity: 0;
+  animation: letter-rise .7s cubic-bezier(.2, .7, .2, 1) calc(1.45s + var(--i) * .06s) forwards;
+}
+.splash .logo-estate path {
+  opacity: 0;
+  animation: letter-show .7s ease calc(1.75s + var(--i) * .035s) forwards;
+}
+@keyframes letter-rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes letter-show { to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pen, .splash .logo-name path, .splash .logo-estate path { animation: none; }
+  .pen { stroke-dashoffset: 0; }
+  .splash .logo-name path, .splash .logo-estate path { opacity: 1; }
+}

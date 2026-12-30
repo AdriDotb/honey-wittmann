@@ -1,0 +1,113 @@
+/*
+  Etikett nach Figma "honey", Frame 19 (56:3): 2851 × 1000 px.
+  --label-w, --label-h und --batch-w kommen aus editor.js.
+
+  Linkes Feld: feste Schriftgrößen, Flexbox verteilt den Freiraum.
+  Rechtes Feld: --u ist genau 1 px beim Originalmaß und skaliert mit dem Feld,
+  daher passt der Inhalt bei jeder Größe hinein.
+
+  Einige senkrechte Abstände weichen bis 0,5 px von den Figma-Werten ab. Figma und
+  Browser runden Grundlinien verschieden, so landen alle Zeilen auf derselben Pixelzeile.
+*/
+.label {
+  --ink: #091413;
+  --honey: #ffeabb;
+  --cream: #fff9eb;
+
+  display: grid;
+  grid-template-columns: var(--batch-w) minmax(0, 1fr);
+  grid-template-rows: 100%;
+  width: var(--label-w);
+  height: var(--label-h);
+  background: var(--cream);
+  color: var(--ink);
+  text-rendering: geometricPrecision;
+  font-kerning: normal;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+.label, .label * { box-sizing: border-box; margin: 0; }
+.label p { white-space: nowrap; }
+.label img { display: block; object-fit: cover; }
+
+/* ---------- Linkes Feld ---------- */
+.batch {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 68.448px 65px 40.289px;
+  background: var(--honey);
+  font-family: 'Special Elite', monospace;
+}
+.batch-head {
+  display: grid;
+  gap: 35.756px;
+  padding-left: 27.386px;
+  padding-bottom: 48px; /* Mindestabstand zur Sorte */
+}
+.slot {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: normal; /* bearbeitbare Felder brechen sonst mitten im Wort um */
+  font-size: var(--fs);
+  line-height: 1;
+}
+.slot-mhd, .slot-lot { --base: 72px; min-height: 72px; }
+.slot-name { --base: 105.984px; margin-top: auto; }
+.slot-weight { --base: 100px; min-height: 100px; margin-top: 111.986px; }
+.slot-mhd, .slot-lot, .slot-weight { display: flex; align-items: flex-end; white-space: pre; }
+
+/* ---------- Rechtes Feld ---------- */
+.brand { container-type: size; min-width: 0; font-family: 'Oswald', sans-serif; }
+.brand-grid {
+  --u: min(100cqw / 2038.306, 100cqh / 1000);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  height: 100cqh;
+  padding-left: calc(54.779 * var(--u));
+}
+.motif {
+  display: flex;
+  flex-direction: column;
+  justify-self: center;
+  width: calc(1385.152 * var(--u)); /* Bild 1314.558 + Abstand zur Flagge */
+  padding: calc(61.56 * var(--u)) 0 calc(69.489 * var(--u));
+}
+.motif-image { flex: 1; display: flex; align-items: center; }
+.motif-image img { width: calc(1314.558 * var(--u)); height: calc(700.551 * var(--u)); }
+.motif-title, .motif-note { position: relative; margin-left: calc(130.412 * var(--u)); }
+.motif-title {
+  margin-top: calc(-92 * var(--u));
+  font-size: calc(124 * var(--u));
+  font-weight: 500;
+  line-height: calc(184 * var(--u));
+}
+.motif-note {
+  margin-top: calc(-10 * var(--u));
+  font-size: calc(72 * var(--u));
+  font-weight: 300;
+  line-height: calc(86.4 * var(--u));
+}
+.producer {
+  display: flex;
+  flex-direction: column;
+  width: calc(598.375 * var(--u));
+  padding: calc(46.036 * var(--u)) 0 calc(59.089 * var(--u));
+}
+.flag { width: calc(252.379 * var(--u)); height: calc(168.147 * var(--u)); }
+.producer-name, .producer-address { display: grid; margin-left: calc(49.879 * var(--u)); }
+.producer-name {
+  margin-top: auto;
+  font-size: calc(84 * var(--u));
+  font-weight: 400;
+  line-height: calc(124 * var(--u));
+}
+.producer-name p + p { margin-top: calc(-16.861 * var(--u)); }
+.producer-address {
+  margin-top: calc(41.053 * var(--u));
+  row-gap: calc(18.071 * var(--u));
+  font-size: calc(72 * var(--u));
+  font-weight: 300;
+  line-height: calc(86.4 * var(--u));
+}
